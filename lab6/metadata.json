@@ -1,0 +1,20 @@
+[
+  {
+    "original_name": "images.png",
+    "safe_name": "images.png",
+    "uuid": "253bf7c1603144788a3c975f49f7c000",
+    "extension": ".png",
+    "md5": "223b0d992339e02698bf0821676c1b7c",
+    "server_path": "/upload/25/3b/253bf7c1603144788a3c975f49f7c000.png",
+    "uploaded_at": "2026-12-13 23:32:13"
+  },
+  {
+    "original_name": "demo.gif",
+    "safe_name": "demo.gif",
+    "uuid": "64b3a310c493466fa61fcfe467f1cbd5",
+    "extension": ".gif",
+    "md5": "5b3164e777baea95391a77053d254aab",
+    "server_path": "/upload/64/b3/64b3a310c493466fa61fcfe467f1cbd5.gif",
+    "uploaded_at": "2026-12-13 23:35:03"
+  }
+]
