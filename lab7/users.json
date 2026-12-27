@@ -1,0 +1,14 @@
+[
+  {
+    "username": "admin",
+    "password_hash": "scrypt:32768:8:1$amYr74rpdc5QgQIz$e85ee04deecb6224639e70a96d0c4a1d3fc90d39490d5e1d1d825596435970e6feb61d1fb09b23c2d9dc139310eed98b2fd2d6948422660edb932f0abccc4d56",
+    "registered_at": "2026-12-13 23:38:39",
+    "last_login": "2026-12-13 23:39:15"
+  },
+  {
+    "username": "kirill",
+    "password_hash": "scrypt:32768:8:1$sIPg4PhtdP0kJ1bx$465a60475cd4521c67673e5f50211fd8d7ffe625141b8633d51c40083ffbd1cdae93cb556e01d96baaab40c64f2ff3ce1e6afab992a5812b13d9622d9122f2ba",
+    "registered_at": "2026-12-13 23:40:11",
+    "last_login": null
+  }
+]

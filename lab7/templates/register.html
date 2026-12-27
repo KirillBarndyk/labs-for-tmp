@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Регистрация пользователя{% endblock %}
+
+{% block content %}
+  <h1>Создание учётной записи</h1>
+  <p>Требования к паролю: от 8 символов, заглавная и строчная буквы, цифра, спецсимвол.</p>
+
+  <form method="post" action="{{ url_for('register') }}">
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      {{ form.username.label }}
+      {{ form.username() }}
+      {% for err in form.username.errors %}
+        <div class="errors">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password() }}
+      {% for err in form.password.errors %}
+        <div class="errors">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    {{ form.submit() }}
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Пользователь</th>
+        <th>Дата регистрации</th>
+        <th>Последний вход</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.registered_at }}</td>
+          <td>{{ u.last_login or "Ещё не входил" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

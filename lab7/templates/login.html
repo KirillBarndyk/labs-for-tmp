@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+  <h1>Авторизация</h1>
+  <p>Стартовый администратор: логин <code>admin</code>, пароль <code>Admin123!</code></p>
+
+  <form method="post" action="{{ url_for('login') }}">
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      {{ form.username.label }}
+      {{ form.username() }}
+      {% for err in form.username.errors %}
+        <div class="errors">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password() }}
+      {% for err in form.password.errors %}
+        <div class="errors">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    {{ form.submit() }}
+  </form>
+{% endblock %}
