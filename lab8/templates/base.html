@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Блог — Лабораторная №8{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #111; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid #ddd; }
+    nav a { margin-right: 14px; text-decoration: none; color: #0b57d0; }
+    .flash-list { list-style: none; padding: 0; margin: 0 0 16px 0; }
+    .flash { padding: 10px 14px; margin-bottom: 8px; border-radius: 4px; }
+    .flash.success { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+    .flash.error { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
+    .post-card { border: 1px solid #e0e0e0; border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: #555; margin-bottom: 8px; }
+    .badge-private { display: inline-block; background: #fff3cd; color: #664d03; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
+    input[type="text"], input[type="password"], select, textarea { padding: 7px 10px; }
+    textarea { width: 100%; max-width: 540px; min-height: 90px; }
+    button { padding: 7px 14px; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .box { border: 1px solid #e0e0e0; padding: 14px; border-radius: 6px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div>
+      <a href="{{ url_for('index') }}">Лента постов</a>
+      {% if session.get("user_id") %}
+        <a href="{{ url_for('manage') }}">Управление (CRUD и дамп)</a>
+      {% endif %}
+    </div>
+    <div>
+      {% if session.get("user_id") %}
+        <span>Пользователь: <strong>{{ session.get("username") }}</strong></span>
+        <form action="{{ url_for('logout') }}" method="post" style="display:inline; margin-left:10px;">
+          <button type="submit">Выйти</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Войти</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flash-list">
+        {% for category, message in messages %}
+          <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

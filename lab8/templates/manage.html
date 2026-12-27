@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}CRUD и дамп записей{% endblock %}
+
+{% block content %}
+  <h1>Управление блогом</h1>
+
+  <div class="box">
+    <h2>Дамп и импорт постов (JSON)</h2>
+    <p>
+      <a href="{{ url_for('export_dump') }}"><button type="button">Скачать дамп (posts_dump.json)</button></a>
+    </p>
+    <form method="post" action="{{ url_for('import_dump') }}" enctype="multipart/form-data">
+      <input type="file" name="dump_file" accept=".json,application/json" required>
+      <button type="submit">Импортировать дамп</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h2>Новый пост</h2>
+    <form method="post" action="{{ url_for('create_post') }}">
+      <div style="margin-bottom: 10px;">
+        <label>Заголовок</label><br>
+        <input type="text" name="title" style="width: 100%; max-width: 540px;" required>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label>Текст поста</label><br>
+        <textarea name="content" required></textarea>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label>Категория</label><br>
+        <select name="category_id">
+          <option value="">Без категории</option>
+          {% for c in categories %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label>Теги</label><br>
+        {% for t in tags %}
+          <label style="margin-right: 12px;">
+            <input type="checkbox" name="tag_ids" value="{{ t.id }}"> #{{ t.name }}
+          </label>
+        {% endfor %}
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label>
+          <input type="checkbox" name="is_private" value="1"> Скрыть от анонимных пользователей (<code>is_private</code>)
+        </label>
+      </div>
+      <button type="submit">Опубликовать</button>
+    </form>
+  </div>
+
+  <div class="grid-2">
+    <div class="box">
+      <h2>Категории</h2>
+      <form method="post" action="{{ url_for('create_category') }}" style="margin-bottom: 12px;">
+        <input type="text" name="name" placeholder="Новая категория" required>
+        <button type="submit">Добавить</button>
+      </form>
+      {% for c in categories %}
+        <div style="margin-bottom: 8px;">
+          <form method="post" action="{{ url_for('update_category', category_id=c.id) }}" style="display:inline;">
+            <input type="text" name="name" value="{{ c.name }}" required>
+            <button type="submit">Сохранить</button>
+          </form>
+          <form method="post" action="{{ url_for('delete_category', category_id=c.id) }}" style="display:inline;">
+            <button type="submit">Удалить</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="box">
+      <h2>Теги</h2>
+      <form method="post" action="{{ url_for('create_tag') }}" style="margin-bottom: 12px;">
+        <input type="text" name="name" placeholder="Новый тег" required>
+        <button type="submit">Добавить</button>
+      </form>
+      {% for t in tags %}
+        <div style="margin-bottom: 8px;">
+          <form method="post" action="{{ url_for('update_tag', tag_id=t.id) }}" style="display:inline;">
+            <input type="text" name="name" value="{{ t.name }}" required>
+            <button type="submit">Сохранить</button>
+          </form>
+          <form method="post" action="{{ url_for('delete_tag', tag_id=t.id) }}" style="display:inline;">
+            <button type="submit">Удалить</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Существующие посты</h2>
+    {% for post in posts %}
+      <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 12px;">
+        <form method="post" action="{{ url_for('update_post', post_id=post.id) }}">
+          <div style="margin-bottom: 8px;">
+            <input type="text" name="title" value="{{ post.title }}" style="width: 100%; max-width: 540px;" required>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <textarea name="content" required>{{ post.content }}</textarea>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <select name="category_id">
+              <option value="">Без категории</option>
+              {% for c in categories %}
+                <option value="{{ c.id }}" {% if post.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+              {% endfor %}
+            </select>
+            <label style="margin-left: 12px;">
+              <input type="checkbox" name="is_private" value="1" {% if post.is_private %}checked{% endif %}> <code>is_private</code>
+            </label>
+          </div>
+          <div style="margin-bottom: 8px;">
+            {% set current_tag_ids = post.tags | map(attribute='id') | list %}
+            {% for t in tags %}
+              <label style="margin-right: 10px;">
+                <input type="checkbox" name="tag_ids" value="{{ t.id }}" {% if t.id in current_tag_ids %}checked{% endif %}> #{{ t.name }}
+              </label>
+            {% endfor %}
+          </div>
+          <button type="submit">Обновить пост</button>
+        </form>
+        <form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" style="margin-top: 6px;">
+          <button type="submit">Удалить пост</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
